@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人待办清单</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="title-group">
+        <h1>个人待办清单</h1>
+        <p class="subtitle">记录、安排并完成每日任务</p>
+      </div>
+      <div class="actions">
+        <button id="clearCompleted" class="ghost">清除已完成</button>
+        <button id="exportTasks" class="ghost">导出数据</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <form id="taskForm" class="task-form">
+        <div class="field">
+          <label for="title">任务标题</label>
+          <input id="title" name="title" type="text" placeholder="例如：整理周报" autocomplete="off" required />
+        </div>
+        <div class="field">
+          <label for="note">备注</label>
+          <textarea id="note" name="note" rows="2" placeholder="可选：添加备注或链接"></textarea>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="dueDate">截止日期</label>
+            <input id="dueDate" name="dueDate" type="date" />
+          </div>
+          <div class="field">
+            <label for="priority">优先级</label>
+            <select id="priority" name="priority">
+              <option value="normal">普通</option>
+              <option value="high">高</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="primary">添加任务</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="过滤器">
+          <button data-filter="all" class="chip active">全部</button>
+          <button data-filter="active" class="chip">未完成</button>
+          <button data-filter="completed" class="chip">已完成</button>
+        </div>
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="搜索任务..." aria-label="搜索任务" />
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+      <div class="empty" id="emptyState">
+        <div class="empty-icon">🗒️</div>
+        <p>还没有任务，添加一个吧！</p>
+      </div>
+    </section>
+  </div>
+
+  <template id="taskTemplate">
+    <li class="task-item">
+      <label class="task-main">
+        <input type="checkbox" class="task-check" />
+        <div class="task-content">
+          <div class="task-title-row">
+            <span class="task-title"></span>
+            <span class="badge"></span>
+          </div>
+          <p class="task-note"></p>
+          <div class="task-meta"></div>
+        </div>
+      </label>
+      <div class="task-actions">
+        <button class="icon-btn" data-action="edit" title="编辑">✏️</button>
+        <button class="icon-btn" data-action="delete" title="删除">🗑️</button>
+      </div>
+    </li>
+  </template>
+
+  <dialog id="editDialog">
+    <form method="dialog" class="dialog-content">
+      <h3>编辑任务</h3>
+      <div class="field">
+        <label for="editTitle">任务标题</label>
+        <input id="editTitle" name="editTitle" type="text" required />
+      </div>
+      <div class="field">
+        <label for="editNote">备注</label>
+        <textarea id="editNote" name="editNote" rows="2"></textarea>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="editDueDate">截止日期</label>
+          <input id="editDueDate" name="editDueDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="editPriority">优先级</label>
+          <select id="editPriority" name="editPriority">
+            <option value="normal">普通</option>
+            <option value="high">高</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelEdit" class="ghost">取消</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
